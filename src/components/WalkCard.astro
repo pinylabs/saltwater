@@ -5,6 +5,7 @@
  * says so, with the date it was last checked.
  */
 import type { Walk } from "../lib/content";
+import { photo } from "../lib/photo";
 
 interface Props {
 	walk: Walk;
@@ -44,7 +45,8 @@ const span = {
 	<div class:list={["relative flex-1 overflow-hidden max-md:min-h-pic-sm", big ? "min-h-pic-lg" : "min-h-pic"]}>
 		<img
 			class="lift-photo absolute inset-0 size-full object-cover"
-			src={walk.photo}
+			{...photo(walk.photo)}
+			sizes={`(max-width: 767px) 100vw, ${{ big: 67, wide: 50, small: 34 }[walk.cardSize] ?? 50}vw`}
 			alt={walk.photoAlt}
 			loading="lazy"
 			decoding="async"

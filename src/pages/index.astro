@@ -7,6 +7,7 @@
 import CoastClip from "../components/CoastClip.astro";
 import RouteEdge from "../components/RouteEdge.astro";
 import WalkCard from "../components/WalkCard.astro";
+import { photo } from "../lib/photo";
 import Site from "../layouts/Site.astro";
 import {
 	getCounters,
@@ -143,7 +144,8 @@ const [home, walks, log, safety, counters] = await Promise.all([
 				{home.quotePhoto && (
 					<img
 						class="zoom-in absolute inset-0 -z-2 size-full object-cover"
-						src={home.quotePhoto}
+						{...photo(home.quotePhoto)}
+						sizes="100vw"
 						alt={home.quotePhotoAlt}
 						loading="lazy"
 						decoding="async"

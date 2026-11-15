@@ -7,6 +7,7 @@
 import { PortableText } from "emdash/ui";
 import Site from "../../layouts/Site.astro";
 import { getWalk } from "../../lib/content";
+import { photo } from "../../lib/photo";
 
 const slug = Astro.params.slug;
 const found = slug ? await getWalk(slug) : null;
@@ -37,7 +38,9 @@ const stats = [
 		<section class="shade-walk relative isolate flex h-walk-hero items-end overflow-hidden text-white max-md:h-walk-hero-sm">
 			<img
 				class="absolute inset-0 -z-2 size-full object-cover"
-				src={hero}
+				{...photo(hero)}
+				sizes="100vw"
+				fetchpriority="high"
 				alt={walk.photoAlt}
 				style={`view-transition-name: walk-${walk.slug}`}
 			/>
@@ -97,7 +100,8 @@ const stats = [
 					{story.map((stop, index) => (
 						<img
 							class="absolute inset-0 size-full object-cover"
-							src={stop.photo}
+							{...photo(stop.photo)}
+							sizes="100vw"
 							alt={stop.photoAlt}
 							loading={index === 0 ? "eager" : "lazy"}
 							decoding="async"

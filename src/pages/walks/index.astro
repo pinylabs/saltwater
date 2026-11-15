@@ -5,6 +5,7 @@
  */
 import Site from "../../layouts/Site.astro";
 import { getHome, getWalks } from "../../lib/content";
+import { photo } from "../../lib/photo";
 
 const [walks, home] = await Promise.all([getWalks(), getHome()]);
 ---
@@ -33,7 +34,7 @@ const [walks, home] = await Promise.all([getWalks(), getHome()]);
 
 		<div class="wrap">
 			<ul class="grid gap-4.5 pt-2 pb-20 max-md:pb-14">
-				{walks.map((walk) => {
+				{walks.map((walk, index) => {
 					const coming = walk.status !== "walked";
 					const facts = [walk.grade, walk.distance, walk.duration].filter(Boolean);
 					return (
@@ -45,9 +46,11 @@ const [walks, home] = await Promise.all([getWalks(), getHome()]);
 								<div class="relative aspect-photo overflow-hidden rounded-thumb max-md:aspect-photo-wide">
 									<img
 										class="lift-photo absolute inset-0 size-full object-cover"
-										src={walk.photo}
+										{...photo(walk.photo)}
+										sizes="(max-width: 767px) 100vw, 180px"
 										alt={walk.photoAlt}
-										loading="lazy"
+										loading={index === 0 ? "eager" : "lazy"}
+										fetchpriority={index === 0 ? "high" : undefined}
 										decoding="async"
 										style={`view-transition-name: walk-${walk.slug}`}
 									/>
