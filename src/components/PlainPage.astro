@@ -18,11 +18,9 @@ const { page } = Astro.props;
 	<main id="main">
 		<section class="border-b border-tertiary-200 pt-14 pb-8.5 dark:border-neutral-700">
 			<div class="wrap">
-				<h1 class="text-page-title">{page.title}</h1>
+				<h1 class="text-page-title" {...page.edit.title}>{page.title}</h1>
 				{page.intro && (
-					<p class="mt-4.5 max-w-lede font-serif text-quote leading-cozy text-neutral-600 dark:text-neutral-300">
-						{page.intro}
-					</p>
+					<p class="mt-4.5 max-w-lede font-serif text-quote leading-cozy text-neutral-600 dark:text-neutral-300" {...page.edit.intro}>{page.intro}</p>
 				)}
 			</div>
 		</section>

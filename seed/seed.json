@@ -79,14 +79,9 @@
 				},
 				{
 					"slug": "photo",
-					"label": "Card photo address",
-					"type": "url",
-					"helpText": "The photo's own address at Unsplash; linked, never copied."
-				},
-				{
-					"slug": "photo_alt",
-					"label": "Photo description",
-					"type": "string"
+					"label": "Photo",
+					"type": "image",
+					"helpText": "The walk's photo, on its card and at the top of its page. Its description is the photo's alt text."
 				},
 				{
 					"slug": "photo_credit",
@@ -97,12 +92,6 @@
 					"slug": "photo_credit_url",
 					"label": "Photographer's page",
 					"type": "url"
-				},
-				{
-					"slug": "hero_photo",
-					"label": "Walk page hero photo address",
-					"type": "url",
-					"helpText": "The same photo at hero size, when the walk page uses one."
 				},
 				{
 					"slug": "card_size",
@@ -192,8 +181,7 @@
 				},
 				{ "slug": "order", "label": "Order", "type": "number" },
 				{ "slug": "text", "label": "Text", "type": "text" },
-				{ "slug": "photo", "label": "Photo address", "type": "url" },
-				{ "slug": "photo_alt", "label": "Photo description", "type": "string" },
+				{ "slug": "photo", "label": "Photo", "type": "image" },
 				{ "slug": "photo_credit", "label": "Photographer", "type": "string" },
 				{ "slug": "photo_credit_url", "label": "Photographer's page", "type": "url" }
 			]
@@ -258,8 +246,8 @@
 				{ "slug": "hero_cta_href", "label": "Main button address", "type": "string" },
 				{ "slug": "hero_cta2_label", "label": "Second button", "type": "string" },
 				{ "slug": "hero_cta2_href", "label": "Second button address", "type": "string" },
-				{ "slug": "clip_url", "label": "Coast clip address", "type": "url" },
-				{ "slug": "clip_poster", "label": "Coast clip poster address", "type": "url" },
+				{ "slug": "clip", "label": "Coast clip", "type": "file" },
+				{ "slug": "clip_poster", "label": "Coast clip poster", "type": "image" },
 				{ "slug": "clip_alt", "label": "Coast clip description", "type": "string" },
 				{ "slug": "clip_credit", "label": "Clip by", "type": "string" },
 				{ "slug": "clip_credit_url", "label": "Clip's page", "type": "url" },
@@ -270,8 +258,7 @@
 				{ "slug": "log_heading", "label": "Field log heading", "type": "string" },
 				{ "slug": "quote", "label": "Quote", "type": "text" },
 				{ "slug": "quote_attribution", "label": "Quote credit", "type": "string" },
-				{ "slug": "quote_photo", "label": "Quote photo address", "type": "url" },
-				{ "slug": "quote_photo_alt", "label": "Quote photo description", "type": "string" },
+				{ "slug": "quote_photo", "label": "Quote photo", "type": "image" },
 				{ "slug": "quote_credit", "label": "Quote photo by", "type": "string" },
 				{ "slug": "quote_credit_url", "label": "Quote photo's page", "type": "url" },
 				{ "slug": "band_heading_1", "label": "Yellow band heading, first line", "type": "string" },
@@ -310,11 +297,16 @@
 					"duration": "2–3 hours",
 					"transport": "Bus back",
 					"summary": "Sydney's best-loved walk: six kilometres of headlands, ocean pools and beaches, with a swim at either end.",
-					"photo": "https://images.unsplash.com/photo-1721047178643-f3173c92cd6d?w=1600&q=75&auto=format&fit=crop",
-					"photo_alt": "A walker on the sandstone cliffs south of Bondi",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/walk-bondi-to-coogee.jpg",
+							"alt": "A walker on the sandstone cliffs south of Bondi",
+							"filename": "walk-bondi-to-coogee.jpg",
+							"libraryCaption": "Dominic Kurniawan Suryaputra, Unsplash"
+						}
+					},
 					"photo_credit": "Dominic Kurniawan Suryaputra",
 					"photo_credit_url": "https://unsplash.com/photos/a-person-standing-on-a-cliff-overlooking-the-ocean-TfME1TgD-hQ",
-					"hero_photo": "https://images.unsplash.com/photo-1721047178643-f3173c92cd6d?w=2400&q=75&auto=format&fit=crop",
 					"card_size": "big",
 					"order": 1,
 					"walk_status": "coming",
@@ -433,8 +425,14 @@
 					"grade": "Moderate",
 					"distance": "10 km",
 					"duration": "3–4 hours",
-					"photo": "https://images.unsplash.com/photo-1572811224088-af9bd40898af?w=1200&q=75&auto=format&fit=crop",
-					"photo_alt": "Sandstone cliffs at North Head, Manly",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/walk-spit-to-manly.jpg",
+							"alt": "Sandstone cliffs at North Head, Manly",
+							"filename": "walk-spit-to-manly.jpg",
+							"libraryCaption": "Gary Runn, Unsplash"
+						}
+					},
 					"photo_credit": "Gary Runn",
 					"photo_credit_url": "https://unsplash.com/photos/sea-cliff-during-daytime-GKrux4c4Sbc",
 					"card_size": "small",
@@ -483,8 +481,14 @@
 					"grade": "Easy",
 					"distance": "1.5 km loop",
 					"duration": "45 min",
-					"photo": "https://images.unsplash.com/photo-1623322909259-14306fa63303?w=1200&q=75&auto=format&fit=crop",
-					"photo_alt": "Hornby Lighthouse on South Head",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/walk-south-head.jpg",
+							"alt": "Hornby Lighthouse on South Head",
+							"filename": "walk-south-head.jpg",
+							"libraryCaption": "Steven Zhang, Unsplash"
+						}
+					},
 					"photo_credit": "Steven Zhang",
 					"photo_credit_url": "https://unsplash.com/photos/a-red-and-white-lighthouse-sitting-on-top-of-a-cliff-next-to-the-ocean-vDBVSOp38yE",
 					"card_size": "small",
@@ -522,8 +526,14 @@
 					"duration": "2 days",
 					"transport": "Booking needed",
 					"summary": "Bundeena to Otford through the Royal National Park, past Wedding Cake Rock, seen from the track.",
-					"photo": "https://images.unsplash.com/photo-1784513435638-7325d4caef42?w=1600&q=75&auto=format&fit=crop",
-					"photo_alt": "Wedding Cake Rock above the ocean in the Royal National Park",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/walk-the-coast-track.jpg",
+							"alt": "Wedding Cake Rock above the ocean in the Royal National Park",
+							"filename": "walk-the-coast-track.jpg",
+							"libraryCaption": "Matt Str, Unsplash"
+						}
+					},
 					"photo_credit": "Matt Str",
 					"photo_credit_url": "https://unsplash.com/photos/white-cliffs-towering-over-a-deep-blue-ocean-hf23qR1E3dw",
 					"card_size": "wide",
@@ -575,8 +585,14 @@
 					"duration": "2.5 hours",
 					"transport": "Ferry back",
 					"summary": "North from Bondi along the cliff tops, past Diamond Bay, to fish and chips by the harbour.",
-					"photo": "https://images.unsplash.com/photo-1553510102-c8aeb4db678f?w=1600&q=75&auto=format&fit=crop",
-					"photo_alt": "Turquoise water below the cliffs at Diamond Bay",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/walk-bondi-to-watsons-bay.jpg",
+							"alt": "Turquoise water below the cliffs at Diamond Bay",
+							"filename": "walk-bondi-to-watsons-bay.jpg",
+							"libraryCaption": "Jack Bass, Unsplash"
+						}
+					},
 					"photo_credit": "Jack Bass",
 					"photo_credit_url": "https://unsplash.com/photos/blue-body-of-water-near-cliff-YPZPUwJIwak",
 					"card_size": "wide",
@@ -622,8 +638,14 @@
 					"walk": "bondi-to-coogee",
 					"order": 1,
 					"text": "The beach before the crowds. The walk starts here, at the Icebergs pool, and climbs the stairs at the south end.",
-					"photo": "https://images.unsplash.com/photo-1556672737-95f72ea2fee8?w=2400&q=75&auto=format&fit=crop",
-					"photo_alt": "A surfer walking along Bondi Beach",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/story-bondi-to-coogee-bondi-at-first-light.jpg",
+							"alt": "A surfer walking along Bondi Beach",
+							"filename": "story-bondi-to-coogee-bondi-at-first-light.jpg",
+							"libraryCaption": "Colton Jones, Unsplash"
+						}
+					},
 					"photo_credit": "Colton Jones",
 					"photo_credit_url": "https://unsplash.com/photos/person-with-surf-board-walking-beside-seashore-Uy-sl6JCy6g"
 				}
@@ -635,8 +657,14 @@
 					"walk": "bondi-to-coogee",
 					"order": 2,
 					"text": "When the swell is up, the waves break straight into the lanes. It is the first thing you pass on the way out of Bondi.",
-					"photo": "https://images.unsplash.com/photo-1584868138762-fcae9e7d55b2?w=2400&q=75&auto=format&fit=crop",
-					"photo_alt": "Bondi Icebergs pool from above",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/story-bondi-to-coogee-the-icebergs-pool.jpg",
+							"alt": "Bondi Icebergs pool from above",
+							"filename": "story-bondi-to-coogee-the-icebergs-pool.jpg",
+							"libraryCaption": "Kelvin Li, Unsplash"
+						}
+					},
 					"photo_credit": "Kelvin Li",
 					"photo_credit_url": "https://unsplash.com/photos/blue-and-brown-swimming-pool-beside-blue-and-white-ocean-water-during-daytime-eBQ7Uzux3qk"
 				}
@@ -648,8 +676,14 @@
 					"walk": "bondi-to-coogee",
 					"order": 3,
 					"text": "Six kilometres and a lot of stairs from Bondi. The water at Coogee is the reward, and the buses leave from the beach.",
-					"photo": "https://images.unsplash.com/photo-1718750689942-9f51d49cfcea?w=2400&q=75&auto=format&fit=crop",
-					"photo_alt": "Coogee Beach and its turquoise water",
+					"photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/story-bondi-to-coogee-coogee-at-the-end.jpg",
+							"alt": "Coogee Beach and its turquoise water",
+							"filename": "story-bondi-to-coogee-coogee-at-the-end.jpg",
+							"libraryCaption": "Dominic Kurniawan Suryaputra, Unsplash"
+						}
+					},
 					"photo_credit": "Dominic Kurniawan Suryaputra",
 					"photo_credit_url": "https://unsplash.com/photos/a-view-of-a-beach-with-a-city-in-the-background-styDbdRnb1U"
 				}
@@ -735,8 +769,22 @@
 					"hero_cta_href": "/walks/bondi-to-coogee",
 					"hero_cta2_label": "See every walk",
 					"hero_cta2_href": "/walks",
-					"clip_url": "https://videos.pexels.com/video-files/20512871/20512871-sd_960_540_30fps.mp4",
-					"clip_poster": "https://images.pexels.com/videos/20512871/pexels-photo-20512871.jpeg?auto=compress&cs=tinysrgb&w=1600",
+					"clip": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/coast-clip.mp4",
+							"alt": "Waves breaking over the Icebergs pool at Bondi",
+							"filename": "coast-clip.mp4",
+							"libraryCaption": "Edan Kwon, Pexels"
+						}
+					},
+					"clip_poster": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/coast-clip-poster.jpg",
+							"alt": "Waves breaking over the Icebergs pool at Bondi",
+							"filename": "coast-clip-poster.jpg",
+							"libraryCaption": "Edan Kwon, Pexels"
+						}
+					},
 					"clip_alt": "Waves breaking over the Icebergs pool at Bondi",
 					"clip_credit": "Edan Kwon",
 					"clip_credit_url": "https://www.pexels.com/video/a-pool-with-waves-crashing-on-the-shore-20512871/",
@@ -747,8 +795,14 @@
 					"log_heading": "The field log",
 					"quote": "“Start early, swim at the end, and the bus home feels like a reward.”",
 					"quote_attribution": "The plan for Bondi to Coogee",
-					"quote_photo": "https://images.unsplash.com/photo-1584868138762-fcae9e7d55b2?w=1600&q=75&auto=format&fit=crop",
-					"quote_photo_alt": "Bondi Icebergs pool from above, waves breaking over its wall",
+					"quote_photo": {
+						"$media": {
+							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/story-bondi-to-coogee-the-icebergs-pool.jpg",
+							"alt": "Bondi Icebergs pool from above, waves breaking over its wall",
+							"filename": "story-bondi-to-coogee-the-icebergs-pool.jpg",
+							"libraryCaption": "Kelvin Li, Unsplash"
+						}
+					},
 					"quote_credit": "Kelvin Li",
 					"quote_credit_url": "https://unsplash.com/photos/blue-and-brown-swimming-pool-beside-blue-and-white-ocean-water-during-daytime-eBQ7Uzux3qk",
 					"band_heading_1": "Before you",

@@ -4,10 +4,9 @@
  * brought the reader here shares this page's hero, so the picture grows into
  * place as the page changes.
  */
-import { PortableText } from "emdash/ui";
+import { Image, PortableText } from "emdash/ui";
 import Site from "../../layouts/Site.astro";
 import { getWalk } from "../../lib/content";
-import { photo } from "../../lib/photo";
 
 const slug = Astro.params.slug;
 const found = slug ? await getWalk(slug) : null;
@@ -18,14 +17,14 @@ if (!found) {
 
 const { walk, stops, story } = found;
 const coming = walk.status !== "walked";
-const hero = walk.heroPhoto || walk.photo;
 
+// Each number names its field, so Edit mode can change it in place; the grade joins two fields and opens the admin.
 const stats = [
-	{ value: walk.distance, label: "Distance" },
-	{ value: walk.duration, label: "Time" },
-	{ value: walk.grade, label: "Grade" },
-	{ value: walk.start, label: "Start" },
-	{ value: walk.finish, label: "Finish" },
+	{ value: walk.distance, label: "Distance", field: "distance" },
+	{ value: walk.duration, label: "Time", field: "duration" },
+	{ value: walk.grade, label: "Grade", field: "grade" },
+	{ value: walk.start, label: "Start", field: "start" },
+	{ value: walk.finish, label: "Finish", field: "finish" },
 ].filter((stat) => stat.value);
 ---
 
@@ -36,24 +35,24 @@ const stats = [
 >
 	<main id="main">
 		<section class="shade-walk relative isolate flex h-walk-hero items-end overflow-hidden text-white max-md:h-walk-hero-sm">
-			<img
+			<Image
 				class="absolute inset-0 -z-2 size-full object-cover"
-				{...photo(hero)}
+				image={walk.photo}
 				sizes="100vw"
-				fetchpriority="high"
-				alt={walk.photoAlt}
+				priority
 				style={`view-transition-name: walk-${walk.slug}`}
+				{...walk.edit.photo}
 			/>
 			<div class="wrap w-full pb-12">
 				<p class="text-label font-semibold opacity-95">
 					<a class="underline underline-offset-3" href="/walks">Walks</a>
-					{walk.region && <> › {walk.region}</>}
+					{walk.region && <> › <span {...walk.edit.region}>{walk.region}</span></>}
 				</p>
-				<h1 class="rise mt-2 text-walk leading-hero max-md:text-walk-sm" style="--i:1">{walk.title}</h1>
+				<h1 class="rise mt-2 text-walk leading-hero max-md:text-walk-sm" style="--i:1" {...walk.edit.title}>{walk.title}</h1>
 			</div>
 			{walk.photoCredit && (
 				<p class="absolute right-10 bottom-3 text-credit opacity-85 max-md:right-4.5">
-					Photo: <a class="underline underline-offset-3" href={walk.photoCreditUrl}>{walk.photoCredit}</a>
+					Photo: <a class="underline underline-offset-3" href={walk.photoCreditUrl} {...walk.edit.photo_credit}>{walk.photoCredit}</a>
 				</p>
 			)}
 		</section>
@@ -65,7 +64,7 @@ const stats = [
 				<div class="wrap grid grid-cols-stats px-0 py-5.5 max-md:grid-cols-pair">
 					{stats.map((stat) => (
 						<div class="border-r border-white/12 py-5.5 pl-5.5 first:pl-0 last:border-r-0 max-md:border-r-0 max-md:pl-0">
-							<b class="block font-display font-condensed text-title leading-solid font-extrabold uppercase">{stat.value}</b>
+							<b class="block font-display font-condensed text-title leading-solid font-extrabold uppercase" {...walk.edit[stat.field]}>{stat.value}</b>
 							<small class="text-caption tracking-widest uppercase opacity-75">{stat.label}</small>
 						</div>
 					))}
@@ -81,7 +80,10 @@ const stats = [
 				<strong class="font-display font-condensed text-quote font-extrabold tracking-wide uppercase">
 					{coming ? "Coming" : "Walked"}
 				</strong>
-				<p class="max-w-coming text-nav leading-comfy">
+				<p
+					class="max-w-coming text-nav leading-comfy"
+					{...(coming ? (walk.comingNote ? walk.edit.coming_note : undefined) : walk.edit.summary)}
+				>
 					{coming
 						? walk.comingNote || "Nobody has walked this route for Saltwater yet."
 						: walk.summary}
@@ -98,14 +100,13 @@ const stats = [
 			<section class="story relative bg-primary-950" aria-label="The walk in pictures">
 				<div class="story-stage sticky top-0 h-screen overflow-hidden">
 					{story.map((stop, index) => (
-						<img
+						<Image
 							class="absolute inset-0 size-full object-cover"
-							{...photo(stop.photo)}
+							image={stop.photo}
 							sizes="100vw"
-							alt={stop.photoAlt}
-							loading={index === 0 ? "eager" : "lazy"}
-							decoding="async"
+							priority={index === 0}
 							style={index === 0 ? undefined : `--timeline: --story-${index}`}
+							{...stop.edit.photo}
 						/>
 					))}
 				</div>
@@ -115,11 +116,11 @@ const stats = [
 							class="story-panel ml-10 w-story-panel rounded-card bg-tertiary-50/95 px-7 py-6.5 text-neutral-800 shadow-panel max-md:ml-4.5"
 							style={`--timeline: --story-${index}`}
 						>
-							<h2 class="text-title-md leading-heading max-md:text-title-sm">{stop.title}</h2>
-							{stop.text && <p class="mt-2.5 font-serif text-read leading-comfy">{stop.text}</p>}
+							<h2 class="text-title-md leading-heading max-md:text-title-sm" {...stop.edit.title}>{stop.title}</h2>
+							{stop.text && <p class="mt-2.5 font-serif text-read leading-comfy" {...stop.edit.text}>{stop.text}</p>}
 							{stop.photoCredit && (
 								<small class="mt-3 block text-credit text-neutral-600">
-									Photo: <a class="underline underline-offset-2" href={stop.photoCreditUrl}>{stop.photoCredit}</a>
+									Photo: <a class="underline underline-offset-2" href={stop.photoCreditUrl} {...stop.edit.photo_credit}>{stop.photoCredit}</a>
 								</small>
 							)}
 						</div>
@@ -158,7 +159,7 @@ const stats = [
 						</svg>
 						<small class="text-credit text-neutral-600 dark:text-neutral-300">A sketch, not to scale.</small>
 						<ol class="list-decimal pl-5 text-nav leading-list text-neutral-600 dark:text-neutral-300">
-							{stops.map((stop) => <li>{stop}</li>)}
+							{stops.map((stop) => <li {...stop.edit.title}>{stop.title}</li>)}
 						</ol>
 					</div>
 				)}

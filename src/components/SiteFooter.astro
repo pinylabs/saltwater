@@ -1,9 +1,11 @@
 ---
 /**
- * Who made the site, and every photographer and film-maker whose work is
- * linked from here — named, with the page it came from. Nothing is copied into
- * this site; the credits are the link.
+ * Who made the site, and every photographer and film-maker whose work it
+ * shows — named, with a link to the page the work came from. The photos and the
+ * clip are the site's own copies, kept in its media library under the Unsplash
+ * and Pexels licences.
  */
+import type { EditProxy } from "emdash";
 import PiniesFaces from "./PiniesFaces.astro";
 import type { Credit } from "../lib/content";
 
@@ -11,10 +13,11 @@ interface Props {
 	credits: Credit[];
 	made?: string;
 	line?: string;
-	siteName: string;
+	/** The home page's edit annotations, for the footer line. */
+	edit?: EditProxy;
 }
 
-const { credits, made, line, siteName } = Astro.props;
+const { credits, made, line, edit } = Astro.props;
 
 // The sentence of who made the site, with "Piny" in it made a link to Piny Studio that carries its mark.
 const sentence = made ?? "Made by the Pinies in Piny, on EmDash.";
@@ -33,7 +36,7 @@ const after = at < 0 ? "" : sentence.slice(at + "Piny".length);
 						><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a
 					>
 				)}{after}
-				{line && <><br />{line}</>}
+				{line && <><br /><span {...edit?.footer_line}>{line}</span></>}
 			</p>
 		</div>
 		<p class="text-caption leading-loose opacity-85">
@@ -46,7 +49,7 @@ const after = at < 0 ? "" : sentence.slice(at + "Piny".length);
 						<a class="underline decoration-white/35 underline-offset-3" href={credit.url}>{credit.name}</a>
 					</>
 				))
-			}. Linked from their pages, never copied into {siteName}.
+			}.
 		</p>
 	</div>
 </footer>

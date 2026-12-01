@@ -3,16 +3,32 @@
  *
  * Everything a reader sees comes from seed/seed.json: the walks, the photo
  * story stops, the field log, the safety notes, the counters, the home page's
- * words and the plain pages. Nothing here writes; it only reads and tidies.
+ * words and the plain pages, with the photos and the clip in the media library.
+ * Nothing here writes; it only reads and tidies.
+ *
+ * Each piece keeps its entry's `edit` annotations, so a page can spread
+ * `{...walk.edit.title}` on the element that shows a field and an editor can
+ * change it in place in EmDash's Edit mode. Outside Edit mode they add nothing.
  */
 
 import { getEmDashCollection, getEmDashEntry, getSiteSettings } from "emdash";
+import type { EditProxy, FileValue, ImageValue } from "emdash";
 
 type Entry = {
 	id: string;
 	slug: string | null;
 	data: Record<string, unknown>;
+	edit?: EditProxy;
 };
+
+/** An entry's edit annotations; an empty proxy-like object when there are none. */
+const editOf = (entry: Entry): EditProxy => entry.edit ?? ({} as EditProxy);
+
+/** A media field's value, or null when the field is empty. */
+const media = <T extends ImageValue | FileValue>(value: unknown): T | null =>
+	value && typeof value === "object" && typeof (value as { id?: unknown }).id === "string"
+		? (value as T)
+		: null;
 
 const text = (value: unknown): string =>
 	typeof value === "string" ? value.trim() : "";
@@ -58,11 +74,9 @@ export interface Walk {
 	duration: string;
 	transport: string;
 	summary: string;
-	photo: string;
-	photoAlt: string;
+	photo: ImageValue | null;
 	photoCredit: string;
 	photoCreditUrl: string;
-	heroPhoto: string;
 	cardSize: "big" | "small" | "wide";
 	status: string;
 	comingNote: string;
@@ -70,30 +84,39 @@ export interface Walk {
 	start: string;
 	finish: string;
 	body: unknown[];
+	edit: EditProxy;
+}
+
+export interface WalkStop {
+	title: string;
+	edit: EditProxy;
 }
 
 export interface StoryStop {
 	title: string;
 	text: string;
-	photo: string;
-	photoAlt: string;
+	photo: ImageValue | null;
 	photoCredit: string;
 	photoCreditUrl: string;
+	edit: EditProxy;
 }
 
 export interface LogEntry {
 	when: string;
 	text: string;
+	edit: EditProxy;
 }
 
 export interface SafetyNote {
 	title: string;
 	text: string;
+	edit: EditProxy;
 }
 
 export interface Counter {
 	value: string;
 	label: string;
+	edit: EditProxy;
 }
 
 export interface Credit {
@@ -110,8 +133,8 @@ export interface HomeContent {
 	ctaHref: string;
 	cta2Label: string;
 	cta2Href: string;
-	clipUrl: string;
-	clipPoster: string;
+	clip: FileValue | null;
+	clipPoster: ImageValue | null;
 	clipAlt: string;
 	clipCredit: string;
 	clipCreditUrl: string;
@@ -122,20 +145,21 @@ export interface HomeContent {
 	logHeading: string;
 	quote: string;
 	quoteAttribution: string;
-	quotePhoto: string;
-	quotePhotoAlt: string;
+	quotePhoto: ImageValue | null;
 	quoteCredit: string;
 	quoteCreditUrl: string;
 	bandHeading1: string;
 	bandHeading2: string;
 	footerMade: string;
 	footerLine: string;
+	edit: EditProxy;
 }
 
 export interface PageContent {
 	title: string;
 	intro: string;
 	body: unknown[];
+	edit: EditProxy;
 }
 
 /* ------------------------------------------------------------- formatting */
@@ -172,11 +196,9 @@ function toWalk(entry: Entry): Walk {
 		duration: text(data.duration),
 		transport: text(data.transport),
 		summary: text(data.summary),
-		photo: text(data.photo),
-		photoAlt: text(data.photo_alt),
+		photo: media<ImageValue>(data.photo),
 		photoCredit: text(data.photo_credit),
 		photoCreditUrl: text(data.photo_credit_url),
-		heroPhoto: text(data.hero_photo) || text(data.photo),
 		cardSize: size === "big" || size === "wide" ? size : "small",
 		status: text(data.walk_status) || "coming",
 		comingNote: text(data.coming_note),
@@ -184,6 +206,7 @@ function toWalk(entry: Entry): Walk {
 		start: text(data.start),
 		finish: text(data.finish),
 		body: Array.isArray(data.body) ? data.body : [],
+		edit: editOf(entry),
 	};
 }
 
@@ -197,7 +220,7 @@ export async function getWalks(): Promise<Walk[]> {
 /** One walk, with the places it passes and the photographs it scrolls through. */
 export async function getWalk(slug: string): Promise<{
 	walk: Walk;
-	stops: string[];
+	stops: WalkStop[];
 	story: StoryStop[];
 } | null> {
 	const [entries, stops, story] = await Promise.all([
@@ -212,17 +235,17 @@ export async function getWalk(slug: string): Promise<{
 	return {
 		walk: toWalk(found),
 		stops: ordered(stops.filter((stop) => text(stop.data.walk) === slug)).map(
-			(stop) => text(stop.data.title),
+			(stop) => ({ title: text(stop.data.title), edit: editOf(stop) }),
 		),
 		story: ordered(
 			story.filter((stop) => text(stop.data.walk) === slug),
 		).map((stop) => ({
 			title: text(stop.data.title),
 			text: text(stop.data.text),
-			photo: text(stop.data.photo),
-			photoAlt: text(stop.data.photo_alt),
+			photo: media<ImageValue>(stop.data.photo),
 			photoCredit: text(stop.data.photo_credit),
 			photoCreditUrl: text(stop.data.photo_credit_url),
+			edit: editOf(stop),
 		})),
 	};
 }
@@ -242,8 +265,8 @@ export async function getHome(): Promise<HomeContent | null> {
 		ctaHref: text(data.hero_cta_href),
 		cta2Label: text(data.hero_cta2_label),
 		cta2Href: text(data.hero_cta2_href),
-		clipUrl: text(data.clip_url),
-		clipPoster: text(data.clip_poster),
+		clip: media<FileValue>(data.clip),
+		clipPoster: media<ImageValue>(data.clip_poster),
 		clipAlt: text(data.clip_alt),
 		clipCredit: text(data.clip_credit),
 		clipCreditUrl: text(data.clip_credit_url),
@@ -254,14 +277,14 @@ export async function getHome(): Promise<HomeContent | null> {
 		logHeading: text(data.log_heading),
 		quote: text(data.quote),
 		quoteAttribution: text(data.quote_attribution),
-		quotePhoto: text(data.quote_photo),
-		quotePhotoAlt: text(data.quote_photo_alt),
+		quotePhoto: media<ImageValue>(data.quote_photo),
 		quoteCredit: text(data.quote_credit),
 		quoteCreditUrl: text(data.quote_credit_url),
 		bandHeading1: text(data.band_heading_1),
 		bandHeading2: text(data.band_heading_2),
 		footerMade: text(data.footer_made),
 		footerLine: text(data.footer_line),
+		edit: editOf(entry),
 	};
 }
 
@@ -269,6 +292,7 @@ export async function getLogEntries(): Promise<LogEntry[]> {
 	return ordered(await all("log_entries")).map((entry) => ({
 		when: text(entry.data.when),
 		text: text(entry.data.text),
+		edit: editOf(entry),
 	}));
 }
 
@@ -276,6 +300,7 @@ export async function getSafetyNotes(): Promise<SafetyNote[]> {
 	return ordered(await all("safety_notes")).map((entry) => ({
 		title: text(entry.data.title),
 		text: text(entry.data.text),
+		edit: editOf(entry),
 	}));
 }
 
@@ -283,6 +308,7 @@ export async function getCounters(): Promise<Counter[]> {
 	return ordered(await all("counters")).map((entry) => ({
 		value: text(entry.data.value),
 		label: text(entry.data.label),
+		edit: editOf(entry),
 	}));
 }
 
@@ -295,14 +321,15 @@ export async function getPage(slug: string): Promise<PageContent | null> {
 		title: text(entry.data.title),
 		intro: text(entry.data.intro),
 		body: Array.isArray(entry.data.body) ? entry.data.body : [],
+		edit: editOf(entry),
 	};
 }
 
 /* ---------------------------------------------------------------- credits */
 
 /**
- * Every photographer and film-maker whose work the site links to, each named
- * with the page it came from. The footer lists them all; the photo itself
+ * Every photographer and film-maker whose work the site shows, each named with
+ * the page the work came from. The footer lists them all; the photo itself
  * carries its credit wherever it appears.
  */
 export async function getCredits(): Promise<Credit[]> {

@@ -4,16 +4,18 @@
  *
  * The poster — the still frame from the clip's own page — is drawn first, so
  * the hero is never empty and nothing is fetched for a reader who asked for
- * less motion. Both addresses come from the home page content; the layout's
- * script loads and plays the clip only when motion is allowed.
+ * less motion. Both are in the site's media library, named by the home page
+ * content; the layout's script loads and plays the clip only when motion is
+ * allowed. In EmDash's Edit mode a click on the clip opens it in the admin.
  */
 interface Props {
 	src: string;
 	poster: string;
 	description: string;
+	edit?: Record<string, string | undefined>;
 }
 
-const { src, poster, description } = Astro.props;
+const { src, poster, description, edit } = Astro.props;
 ---
 
 <div class="absolute inset-0 -z-2 size-full bg-primary-900 dark:bg-primary-950">
@@ -27,5 +29,6 @@ const { src, poster, description } = Astro.props;
 		data-src={src}
 		role="img"
 		aria-label={description}
+		{...edit}
 	></video>
 </div>

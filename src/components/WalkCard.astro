@@ -4,8 +4,8 @@
  * the walk's facts, and — while nobody has walked it yet — the plain note that
  * says so, with the date it was last checked.
  */
+import { Image } from "emdash/ui";
 import type { Walk } from "../lib/content";
-import { photo } from "../lib/photo";
 
 interface Props {
 	walk: Walk;
@@ -43,14 +43,12 @@ const span = {
 	href={`/walks/${walk.slug}`}
 >
 	<div class:list={["relative flex-1 overflow-hidden max-md:min-h-pic-sm", big ? "min-h-pic-lg" : "min-h-pic"]}>
-		<img
+		<Image
 			class="lift-photo absolute inset-0 size-full object-cover"
-			{...photo(walk.photo)}
+			image={walk.photo}
 			sizes={`(max-width: 767px) 100vw, ${{ big: 67, wide: 50, small: 34 }[walk.cardSize] ?? 50}vw`}
-			alt={walk.photoAlt}
-			loading="lazy"
-			decoding="async"
 			style={`view-transition-name: walk-${walk.slug}`}
+			{...walk.edit.photo}
 		/>
 		{walk.grade && (
 			<span class="absolute top-4 left-4 rounded-pill bg-secondary-400 px-3 py-1.5 text-caption leading-badge font-bold text-neutral-800">
@@ -67,9 +65,9 @@ const span = {
 		)}
 	</div>
 	<div class="px-5.5 pt-4.5 pb-5.5">
-		<h3 class:list={["leading-heading", big ? "text-display-md max-md:text-title-md" : "text-title-sm"]}>{walk.title}</h3>
+		<h3 class:list={["leading-heading", big ? "text-display-md max-md:text-title-md" : "text-title-sm"]} {...walk.edit.title}>{walk.title}</h3>
 		{walk.summary && (
-			<p class="mt-2 font-serif text-note leading-cozy text-neutral-600 dark:text-neutral-300">{walk.summary}</p>
+			<p class="mt-2 font-serif text-note leading-cozy text-neutral-600 dark:text-neutral-300" {...walk.edit.summary}>{walk.summary}</p>
 		)}
 		{facts.length > 0 && (
 			<p class="mt-3 flex flex-wrap gap-4 text-label font-semibold text-primary-700 dark:text-primary-400">
