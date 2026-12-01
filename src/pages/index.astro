@@ -47,8 +47,7 @@ const [home, walks, log, safety, counters] = await Promise.all([
 					<span class="tide-line"><span class="tide" style="--i:0" {...home?.edit.hero_line_1}>{home?.heroLine1}</span></span>
 					<span class="tide-line"
 						><span class="tide" style="--i:1"
-							><span {...home?.edit.hero_line_2}>{home?.heroLine2}</span>
-							<em class="text-secondary-400 not-italic" {...home?.edit.hero_highlight}>{home?.heroHighlight}</em></span
+							><span {...home?.edit.hero_line_2}>{home?.heroLine2}</span>{" "}<em class="text-secondary-400 not-italic" {...home?.edit.hero_highlight}>{home?.heroHighlight}</em></span
 						></span
 					>
 				</h1>
