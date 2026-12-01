@@ -51,6 +51,10 @@ The site's own copies are in `seed/media`, each at the width its largest place n
 - Bondi to Coogee's photo story, last stop: [Dominic Kurniawan Suryaputra](https://unsplash.com/@d_ks11) on Unsplash, [Unsplash License](https://unsplash.com/license), from [its page](https://unsplash.com/photos/a-view-of-a-beach-with-a-city-in-the-background-styDbdRnb1U), kept as `seed/media/story-bondi-to-coogee-coogee-at-the-end.jpg`.
 - Home: the clip looped behind the headline, and its still frame: [Edan Kwon](https://www.pexels.com/video/a-pool-with-waves-crashing-on-the-shore-20512871/) on Pexels, [Pexels License](https://www.pexels.com/license/), from [its page](https://www.pexels.com/video/a-pool-with-waves-crashing-on-the-shore-20512871/), kept as `seed/media/coast-clip.mp4` and `coast-clip-poster.jpg`.
 
+## The footer
+
+The footer shows the five Pinies who made the site, left to right: Sara the Designer with the pencil, Kai the Developer with the laptop, Your Innie with the golden key, a little larger in the middle, Lee who checks with the magnifying glass, and Mia the Reviewer with the lightbulb (`src/components/PiniesFaces.astro`). Beside them, the home entry's `footer_made` sentence says who made it; its first "Piny" becomes a link to Piny Studio with Piny Studio's mark, and its first "EmDash" a link to [EmDash](https://emdashcms.com/) with EmDash's mark (`src/components/EmDashMark.astro`, the `LogoIcon` of `@emdash-cms/admin` 1.4.0, MIT, Copyright 2026 Cloudflare Inc.).
+
 ## Licence
 
 MIT. Built on EmDash's `blog-cloudflare` template, MIT, Copyright 2026 Cloudflare Inc.; its notice is kept in [LICENSE](LICENSE). Made by the Pinies in [Piny](https://piny.studio/home/). The Piny Studio mark in `public/brand` is Piny's and is not covered by this template's MIT licence.

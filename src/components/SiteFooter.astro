@@ -6,6 +6,7 @@
  * and Pexels licences.
  */
 import type { EditProxy } from "emdash";
+import EmDashMark from "./EmDashMark.astro";
 import PiniesFaces from "./PiniesFaces.astro";
 import type { Credit } from "../lib/content";
 
@@ -19,23 +20,37 @@ interface Props {
 
 const { credits, made, line, edit } = Astro.props;
 
-// The sentence of who made the site, with "Piny" in it made a link to Piny Studio that carries its mark.
+// The sentence of who made the site. Its first "Piny" becomes a link to Piny Studio that carries its mark, and its
+// first "EmDash" a link to EmDash that carries EmDash's mark; the rest stays the editor's words.
 const sentence = made ?? "Made by the Pinies in Piny, on EmDash.";
-const at = sentence.search(/\bPiny\b/);
-const before = at < 0 ? sentence : sentence.slice(0, at);
-const after = at < 0 ? "" : sentence.slice(at + "Piny".length);
+const linked = new Set<string>();
+const parts = sentence.split(/\b(Piny|EmDash)\b/).map((text, index) => {
+	const link = index % 2 === 1 && !linked.has(text) ? text : undefined;
+	if (link) linked.add(link);
+	return { text, link };
+});
 ---
 
 <footer class="on-dark bg-primary-900 pt-14 pb-10 text-primary-100 dark:bg-primary-950">
 	<div class="wrap grid grid-cols-footer items-end gap-10 max-md:grid-cols-stack max-md:gap-7">
 		<div class="flex items-end gap-4.5 max-md:flex-col max-md:items-start max-md:gap-3.5">
-			<PiniesFaces />
+			<PiniesFaces size={64} />
 			<p class="font-serif text-lead leading-snug">
-				{before}{at >= 0 && (
-					<a class="whitespace-nowrap underline underline-offset-3" href="https://piny.studio/home/"
-						><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a
-					>
-				)}{after}
+				{
+					parts.map(({ text, link }) =>
+						link === "Piny" ? (
+							<a class="whitespace-nowrap underline underline-offset-3" href="https://piny.studio/home/"
+								><img class="me-1 inline-block size-5 align-middle" src="/brand/piny-studio-mark.png" width="20" height="20" alt="" />Piny Studio</a
+							>
+						) : link === "EmDash" ? (
+							<a class="whitespace-nowrap underline underline-offset-3" href="https://emdashcms.com/"
+								><EmDashMark class="me-1 inline-block size-5 align-middle" id="footer-emdash" />EmDash</a
+							>
+						) : (
+							text
+						),
+					)
+				}
 				{line && <><br /><span {...edit?.footer_line}>{line}</span></>}
 			</p>
 		</div>
