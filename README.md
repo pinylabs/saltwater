@@ -1,6 +1,6 @@
 # Saltwater
 
-Sydney's coastal walks, walked, timed and written up, with where to swim at the end. The Pinies made it in [Piny](https://piny.studio/home/) from the accepted design: an EmDash site led by its photographs.
+Sydney's coastal walks, walked, timed and written up, with where to swim at the end. The Pinies made it in [Piny](https://piny.studio/) from the accepted design: an EmDash site led by its photographs.
 
 - **Home:** the coast clip behind the headline, with the first walk's route drawn along its lower edge; the five walks as a mosaic of cards; the field log and its counts; the safety band; and a quote over a photograph.
 - **Walks:** every walk in one list, with its photograph, its facts and whether it has been walked yet.
@@ -57,4 +57,4 @@ The footer shows the five Pinies who made the site, left to right: Sara the Desi
 
 ## Licence
 
-MIT. Built on EmDash's `blog-cloudflare` template, MIT, Copyright 2026 Cloudflare Inc.; its notice is kept in [LICENSE](LICENSE). Made by the Pinies in [Piny](https://piny.studio/home/). The Piny Studio mark in `public/brand` is Piny's and is not covered by this template's MIT licence.
+MIT. Built on EmDash's `blog-cloudflare` template, MIT, Copyright 2026 Cloudflare Inc.; its notice is kept in [LICENSE](LICENSE). Made by the Pinies in [Piny](https://piny.studio/). The Piny Studio mark in `public/brand` is Piny's and is not covered by this template's MIT licence.
