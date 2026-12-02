@@ -5,6 +5,12 @@ import { d1, r2 } from "@emdash-cms/cloudflare";
 import { defineConfig, fontProviders } from "astro/config";
 import emdash from "emdash/astro";
 
+// Photos are resized on the server by Cloudflare's Images binding, through `cloudflare-binding`, the adapter's default:
+// Piny's publishing binds `IMAGES` and the site's own `ASSETS` to an EmDash site, so `/_image` resizes both a photo that
+// a page draws through astro:assets and EmDash's own media. EmDash sends its media through `/_image` only where Astro
+// allows their path, and it adds that pattern at build time only when it knows the site's address, which Piny gives a
+// site only when it runs; so the pattern is named here, with no host. EmDash reads a matched file from its own storage
+// by its key, never from another site.
 export default defineConfig({
 	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
 	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
@@ -51,6 +57,7 @@ export default defineConfig({
 	output: "server",
 	adapter: cloudflare(),
 	image: {
+		remotePatterns: [{ pathname: "/_emdash/api/media/file/**" }],
 		layout: "constrained",
 		responsiveStyles: true,
 	},
@@ -64,9 +71,5 @@ export default defineConfig({
 	vite: {
 		plugins: [tailwindcss()],
 	},
-	// The site's three faces — Bricolage Grotesque, Newsreader and Instrument
-	// Sans — come from the stylesheet link in src/layouts/Site.astro, because
-	// the headings need Bricolage's condensed width axis (font-stretch 75%),
-	// which the variable-font pipeline here does not ask Google for.
 	devToolbar: { enabled: false },
 });
