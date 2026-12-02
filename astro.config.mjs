@@ -12,6 +12,9 @@ import emdash from "emdash/astro";
 // site only when it runs; so the pattern is named here, with no host. EmDash reads a matched file from its own storage
 // by its key, never from another site.
 export default defineConfig({
+	// Every stylesheet is written into its page, so that no request for styles holds back the first paint: measured on a
+	// phone with slow 4G, a linked stylesheet held each page's first paint back by 300 to 990 milliseconds.
+	build: { inlineStylesheets: "always" },
 	// The fonts are the @fontsource files that the lockfile installs, served from the site itself through Astro's fonts
 	// option: no request to a font service, the first face preloaded, and fallbacks whose metrics match, so text does not move
 	// when a face arrives. Each family keeps its licence, the SIL Open Font License; see the README.
@@ -24,7 +27,7 @@ export default defineConfig({
 			display: "swap",
 			options: {
 				variants: [
-					{ src: ["@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-standard-normal.woff2"], weight: "400 800", style: "normal" },
+					{ src: ["@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wdth-normal.woff2"], weight: "400 800", style: "normal" },
 				],
 			},
 		},
@@ -48,8 +51,8 @@ export default defineConfig({
 			display: "swap",
 			options: {
 				variants: [
-					{ src: ["@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2"], weight: "400 600", style: "normal" },
-					{ src: ["@fontsource-variable/newsreader/files/newsreader-latin-opsz-italic.woff2"], weight: "400 600", style: "italic" },
+					{ src: ["@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2"], weight: "400 600", style: "normal" },
+					{ src: ["@fontsource-variable/newsreader/files/newsreader-latin-wght-italic.woff2"], weight: "400 600", style: "italic" },
 				],
 			},
 		},
