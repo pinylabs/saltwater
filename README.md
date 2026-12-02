@@ -10,6 +10,12 @@ Sydney's coastal walks, walked, timed and written up, with where to swim at the 
 
 The walks, their stops and photo stories, the field log, the counts, the safety notes, the plain pages and the home's words are EmDash content, seeded from `seed/seed.json` and edited in the admin or, with EmDash's Edit mode turned on, in place on the page itself. A walk says plainly that it is still coming until a person has walked it and dated the check.
 
+![Saltwater's home page](.piny/preview.webp)
+
+## Demo
+
+The live demo: [saltwater.piny.cloud](https://saltwater.piny.cloud/).
+
 ## Start it
 
 - **In Piny:** pick it in the Templates tab.
