@@ -47,6 +47,8 @@ const canonical = new URL(Astro.url.pathname, Astro.url.origin).href;
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL("/share.jpg", Astro.url.origin).href} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta property="og:url" content={canonical} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<Font cssVariable="--font-bricolage-grotesque" preload={[{ style: "normal" }]} />
