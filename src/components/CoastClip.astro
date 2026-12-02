@@ -18,7 +18,7 @@ interface Props {
 const { src, poster, description, edit } = Astro.props;
 ---
 
-<div class="absolute inset-0 -z-2 size-full bg-primary-900 dark:bg-primary-950">
+<div class="absolute inset-0 -z-2 size-full bg-primary-900 dark:bg-primary-950" role="img" aria-label={description}>
 	<video
 		class="absolute inset-0 size-full object-cover"
 		muted
@@ -27,8 +27,7 @@ const { src, poster, description, edit } = Astro.props;
 		preload="none"
 		poster={poster}
 		data-src={src}
-		role="img"
-		aria-label={description}
+		aria-hidden="true"
 		{...edit}
 	></video>
 </div>
