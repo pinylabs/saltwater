@@ -1,4 +1,5 @@
 ---
+import { Font } from "astro:assets";
 /**
  * The frame every Saltwater page shares: the fonts, the header over the
  * coast, the footer with every photographer named, and the one script that
@@ -48,12 +49,9 @@ const canonical = new URL(Astro.url.pathname, Astro.url.origin).href;
 		<meta property="og:description" content={description} />
 		<meta property="og:url" content={canonical} />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			rel="stylesheet"
-			href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Instrument+Sans:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap"
-		/>
+		<Font cssVariable="--font-bricolage-grotesque" preload={[{ style: "normal" }]} />
+		<Font cssVariable="--font-instrument-sans" />
+		<Font cssVariable="--font-newsreader" />
 		<link
 			rel="alternate"
 			type="application/rss+xml"
