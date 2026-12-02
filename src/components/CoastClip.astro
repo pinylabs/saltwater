@@ -8,6 +8,8 @@
  * content; the layout's script loads and plays the clip only when motion is
  * allowed. In EmDash's Edit mode a click on the clip opens it in the admin.
  */
+import { getImage } from "astro:assets";
+
 interface Props {
 	src: string;
 	poster: string;
@@ -16,6 +18,9 @@ interface Props {
 }
 
 const { src, poster, description, edit } = Astro.props;
+// The poster goes through Astro's image endpoint, as the site's photos do, so that a visitor loads a WebP at the width a
+// screen shows it, not the stored JPEG.
+const still = await getImage({ src: new URL(poster, Astro.url).href, width: 1280, height: 720, format: "webp" });
 ---
 
 <div class="absolute inset-0 -z-2 size-full bg-primary-900 dark:bg-primary-950" role="img" aria-label={description}>
@@ -25,7 +30,7 @@ const { src, poster, description, edit } = Astro.props;
 		loop
 		playsinline
 		preload="none"
-		poster={poster}
+		poster={still.src}
 		data-src={src}
 		aria-hidden="true"
 		{...edit}
