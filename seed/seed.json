@@ -771,7 +771,7 @@
 					"hero_cta2_href": "/walks",
 					"clip": {
 						"$media": {
-							"url": "https://raw.githubusercontent.com/pinylabs/saltwater/d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/coast-clip.mp4",
+							"url": "https://cdn.jsdelivr.net/gh/pinylabs/saltwater@d90f62768d0a06194fe22306b0ffbd7f514c51cd/seed/media/coast-clip.mp4",
 							"alt": "Waves breaking over the Icebergs pool at Bondi",
 							"filename": "coast-clip.mp4",
 							"libraryCaption": "Edan Kwon, Pexels"
