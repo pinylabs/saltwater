@@ -4,6 +4,6 @@
     "pnpm install --frozen-lockfile"
   ],
   "programs": {
-    "dev": "pnpm dev"
+    "dev": "pnpm exec astro dev --port $PORT"
   }
 }
